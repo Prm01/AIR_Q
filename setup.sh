@@ -1,5 +1,8 @@
 mkdir -p ~/.streamlit
-echo "[server]" > ~/.streamlit/config.toml
-echo "headless = true" >> ~/.streamlit/config.toml
-echo "port = \$PORT" >> ~/.streamlit/config.toml
-echo "enableCORS = false" >> ~/.streamlit/config.toml
+cat > ~/.streamlit/config.toml << EOF
+[server]
+headless = true
+port = ${PORT:-8501}
+enableCORS = false
+enableXsrfProtection = false
+EOF

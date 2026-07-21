@@ -28,7 +28,12 @@ from src.dashboard.utils import (
 from src.dashboard.maps import (
     create_city_overview_map, create_ward_heatmap, create_enforcement_map,
 )
-from src.dashboard.city_report import generate_city_report
+try:
+    from src.dashboard.city_report import generate_city_report
+    HAS_CITY_REPORT = True
+except Exception:
+    HAS_CITY_REPORT = False
+    generate_city_report = None
 from src.dashboard.what_if import render_what_if
 
 st.set_page_config(page_title="Urban Air Quality Intelligence", page_icon="",
@@ -617,7 +622,7 @@ if " Live Overview" in page:
                            file_name=f"{city}_aqi_data.csv", mime="text/csv",
                            width="stretch")
 
-        pdf_buf = generate_city_report(city, df_city)
+        pdf_buf = generate_city_report(city, df_city) if HAS_CITY_REPORT else None
         if pdf_buf:
             st.download_button(label=" Download City Report (PDF)", data=pdf_buf,
                                file_name=f"{city}_AQI_Report.pdf", mime="application/pdf",
